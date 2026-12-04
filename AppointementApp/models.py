@@ -25,10 +25,13 @@ class Appointment(models.Model):
     duration_mintues=models.PositiveIntegerField(default=30)
     doctor=models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name='appointments')
     patient=models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='appointments')
-    # created_at=models.DateField(auto_now_add=True)
-    # updated_at=models.DateField(auto_now=True)
-
+    #created_at=models.DateField(auto_now_add=True)
+    #updated_at=models.DateField(auto_now=True)
+    def __str__(self):
+        return f'Appointment: {self.reason}'
+    
     appointment_date = models.DateField()
+    
     def clean(self):
         modified_date=self._state.adding or(
             Appointment.objects.filter(
